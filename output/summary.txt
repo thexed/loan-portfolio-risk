@@ -1,0 +1,7 @@
+Source: Synthetic demo data
+Resolved: 5,020 of 6,000 valid loan rows.
+Charged off: 707 (14.1%).
+Originated amount in resolved cohort: $90,220,400.
+Grade E, 60 months had the highest charge-off rate among segments with at least 50 loans (35.8%, 95 loans).
+Grade B, 36 months held the largest share of originated dollars (18.8%).
+980 valid unresolved rows and 0 invalid rows excluded.

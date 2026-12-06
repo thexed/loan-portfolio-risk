@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="452" viewBox="0 0 650 452" role="img" aria-labelledby="title">
+<title id="title">Charge-off rates by credit grade and term</title>
+<style>text{font:13px system-ui,sans-serif;fill:#183131}.grade{font-weight:700}.title{font-size:25px;font-weight:700}</style>
+<rect width="650" height="452" rx="18" fill="#edf2f2"/>
+<text x="32" y="44" class="title">Charge-off rate by grade and term</text>
+<rect x="32" y="66" width="16" height="14" rx="3" fill="#117c71"/><text x="56" y="78">36 months</text>
+<rect x="148" y="66" width="16" height="14" rx="3" fill="#5064a1"/><text x="172" y="78">60 months</text>
+<text x="38" y="129" class="grade">A</text>
+<rect x="76" y="112" width="15.92" height="14" rx="4" fill="#117c71"/>
+<text x="99.92" y="124">3.2%</text>
+<rect x="76" y="131" width="55.13" height="14" rx="4" fill="#5064a1"/>
+<text x="139.13" y="143">11.0%</text>
+<text x="38" y="174" class="grade">B</text>
+<rect x="76" y="157" width="43.61" height="14" rx="4" fill="#117c71"/>
+<text x="127.61" y="169">8.7%</text>
+<rect x="76" y="176" width="82.19" height="14" rx="4" fill="#5064a1"/>
+<text x="166.19" y="188">16.4%</text>
+<text x="38" y="219" class="grade">C</text>
+<rect x="76" y="202" width="78.70" height="14" rx="4" fill="#117c71"/>
+<text x="162.70" y="214">15.7%</text>
+<rect x="76" y="221" width="85.32" height="14" rx="4" fill="#5064a1"/>
+<text x="169.32" y="233">17.1%</text>
+<text x="38" y="264" class="grade">D</text>
+<rect x="76" y="247" width="87.32" height="14" rx="4" fill="#117c71"/>
+<text x="171.32" y="259">17.5%</text>
+<rect x="76" y="266" width="144.12" height="14" rx="4" fill="#5064a1"/>
+<text x="228.12" y="278">28.8%</text>
+<text x="38" y="309" class="grade">E</text>
+<rect x="76" y="292" width="103.74" height="14" rx="4" fill="#117c71"/>
+<text x="187.74" y="304">20.7%</text>
+<rect x="76" y="311" width="178.95" height="14" rx="4" fill="#5064a1"/>
+<text x="262.95" y="323">35.8%</text>
+<text x="38" y="354" class="grade">F</text>
+<rect x="76" y="337" width="126.51" height="14" rx="4" fill="#117c71"/>
+<text x="210.51" y="349">25.3%</text>
+<rect x="76" y="356" width="161.02" height="14" rx="4" fill="#5064a1"/>
+<text x="245.02" y="368">32.2%</text>
+<text x="38" y="399" class="grade">G</text>
+<rect x="76" y="382" width="158.23" height="14" rx="4" fill="#117c71"/>
+<text x="242.23" y="394">31.6%</text>
+<rect x="76" y="401" width="204.55" height="14" rx="4" fill="#5064a1"/>
+<text x="288.55" y="413">40.9%</text>
+</svg>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loan Portfolio Risk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f2;color:#183131;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1150px;padding:34px 22px;margin:auto}header,.panel,article{border-radius:16px}
+header{background:#123c3d;color:#fff;padding:28px 32px}h1{margin:4px 0;font-size:clamp(32px,5vw,52px);line-height:1.12}
+header p{margin:8px 0 0;color:#d4ebe8}header span{color:#a6dfd6;font-weight:650}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+article,.panel{background:#fff;border:1px solid #d6e3e1;padding:20px}
+article span{display:block;color:#42615e}article strong{font-size:clamp(20px,3vw,34px);font-variant-numeric:tabular-nums}
+.panel{margin:16px 0}h2{font-size:23px;margin:0 0 10px}.insights p{margin:5px 0}
+.toolbar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+select{font:inherit;background:white;color:#173b38;border:1px solid #789995;border-radius:6px;padding:4px 8px}
+.scroll{overflow-x:auto}table{font-size:14px;width:100%;min-width:690px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:10px 8px;text-align:left;border-bottom:1px solid #deebe9;white-space:nowrap}
+thead th{color:#385853}tbody tr:nth-child(even){background:#f4f9f8}
+.bar{display:inline-block;background:#d6ebe6;width:70px;height:8px;margin-right:7px;border-radius:5px;overflow:hidden;vertical-align:middle}
+.bar::after{content:"";display:block;background:#117c71;width:var(--width);height:100%}
+.small{color:#794c15;font-size:11px;margin-left:3px}.note{color:#42615e;font-size:13px}
+@media(max-width:620px){.cards{grid-template-columns:1fr;gap:8px}article{padding:12px 18px}header{padding:24px}}
+</style>
+<main>
+<header><span>Synthetic demo data</span><h1>Loan Portfolio Risk</h1><p>Charge-offs and originated dollars by credit grade and term</p></header>
+<section class="cards" aria-label="Portfolio totals"><article><span>Resolved loans</span><strong>5,020</strong></article><article><span>Originated amount</span><strong>$90,220,400</strong></article><article><span>Charge-off rate</span><strong>14.1%</strong></article></section>
+<section class="panel insights"><h2>Portfolio findings</h2><p>Grade E, 60 months had the highest charge-off rate among segments with at least 50 loans (35.8%, 95 loans).</p><p>Grade B, 36 months held the largest share of originated dollars (18.8%).</p></section>
+<section class="panel">
+<div class="toolbar"><h2>Grade and term breakdown</h2>
+<label>Show term <select id="term"><option value="">All terms</option><option value="36">36 months</option><option value="60">60 months</option></select></label></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Loan segment data">
+<table><thead><tr><th scope="col">Grade</th><th scope="col">Term</th><th scope="col">Loans</th>
+<th scope="col">Charged off</th><th scope="col">Charge-off rate</th><th scope="col">Originated USD</th><th scope="col">Amount share</th></tr></thead>
+<tbody><tr data-term="36"><th scope="row">A</th><td>36 mo</td><td>911</td><td>29</td><td><span class="bar" aria-hidden="true" style="--width:7.78%"></span><strong>3.2%</strong></td><td>$15,662,200</td><td>17.4%</td></tr>
+<tr data-term="60"><th scope="row">A</th><td>60 mo</td><td>263</td><td>29</td><td><span class="bar" aria-hidden="true" style="--width:26.95%"></span><strong>11.0%</strong></td><td>$5,593,300</td><td>6.2%</td></tr>
+<tr data-term="36"><th scope="row">B</th><td>36 mo</td><td>1,009</td><td>88</td><td><span class="bar" aria-hidden="true" style="--width:21.32%"></span><strong>8.7%</strong></td><td>$16,920,300</td><td>18.8%</td></tr>
+<tr data-term="60"><th scope="row">B</th><td>60 mo</td><td>292</td><td>48</td><td><span class="bar" aria-hidden="true" style="--width:40.18%"></span><strong>16.4%</strong></td><td>$5,830,100</td><td>6.5%</td></tr>
+<tr data-term="36"><th scope="row">C</th><td>36 mo</td><td>864</td><td>136</td><td><span class="bar" aria-hidden="true" style="--width:38.48%"></span><strong>15.7%</strong></td><td>$14,725,800</td><td>16.3%</td></tr>
+<tr data-term="60"><th scope="row">C</th><td>60 mo</td><td>252</td><td>43</td><td><span class="bar" aria-hidden="true" style="--width:41.71%"></span><strong>17.1%</strong></td><td>$5,290,800</td><td>5.9%</td></tr>
+<tr data-term="36"><th scope="row">D</th><td>36 mo</td><td>544</td><td>95</td><td><span class="bar" aria-hidden="true" style="--width:42.69%"></span><strong>17.5%</strong></td><td>$9,402,800</td><td>10.4%</td></tr>
+<tr data-term="60"><th scope="row">D</th><td>60 mo</td><td>170</td><td>49</td><td><span class="bar" aria-hidden="true" style="--width:70.46%"></span><strong>28.8%</strong></td><td>$3,886,000</td><td>4.3%</td></tr>
+<tr data-term="36"><th scope="row">E</th><td>36 mo</td><td>294</td><td>61</td><td><span class="bar" aria-hidden="true" style="--width:50.72%"></span><strong>20.7%</strong></td><td>$5,024,200</td><td>5.6%</td></tr>
+<tr data-term="60"><th scope="row">E</th><td>60 mo</td><td>95</td><td>34</td><td><span class="bar" aria-hidden="true" style="--width:87.49%"></span><strong>35.8%</strong></td><td>$1,960,600</td><td>2.2%</td></tr>
+<tr data-term="36"><th scope="row">F</th><td>36 mo</td><td>166</td><td>42</td><td><span class="bar" aria-hidden="true" style="--width:61.85%"></span><strong>25.3%</strong></td><td>$2,696,900</td><td>3.0%</td></tr>
+<tr data-term="60"><th scope="row">F</th><td>60 mo</td><td>59</td><td>19</td><td><span class="bar" aria-hidden="true" style="--width:78.72%"></span><strong>32.2%</strong></td><td>$1,461,900</td><td>1.6%</td></tr>
+<tr data-term="36"><th scope="row">G</th><td>36 mo</td><td>79</td><td>25</td><td><span class="bar" aria-hidden="true" style="--width:77.36%"></span><strong>31.6%</strong></td><td>$1,352,600</td><td>1.5%</td></tr>
+<tr data-term="60"><th scope="row">G</th><td>60 mo</td><td>22 <span class="small">Small sample</span></td><td>9</td><td><span class="bar" aria-hidden="true" style="--width:100.00%"></span><strong>40.9%</strong></td><td>$412,900</td><td>0.5%</td></tr></tbody></table></div>
+<p class="note">Amount share uses all resolved loans as the denominator. Term selection filters the table. 980 valid unresolved rows and 0 invalid rows excluded.</p>
+</section>
+</main>
+<script>
+const term = document.querySelector('#term');
+term.addEventListener('change', () => {
+  document.querySelectorAll('tbody tr').forEach(row => {
+    row.hidden = term.value !== '' && row.dataset.term !== term.value;
+  });
+});
+</script>
+</html>

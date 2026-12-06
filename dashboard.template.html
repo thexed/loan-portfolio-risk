@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loan Portfolio Risk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f2;color:#183131;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1150px;padding:34px 22px;margin:auto}header,.panel,article{border-radius:16px}
+header{background:#123c3d;color:#fff;padding:28px 32px}h1{margin:4px 0;font-size:clamp(32px,5vw,52px);line-height:1.12}
+header p{margin:8px 0 0;color:#d4ebe8}header span{color:#a6dfd6;font-weight:650}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+article,.panel{background:#fff;border:1px solid #d6e3e1;padding:20px}
+article span{display:block;color:#42615e}article strong{font-size:clamp(20px,3vw,34px);font-variant-numeric:tabular-nums}
+.panel{margin:16px 0}h2{font-size:23px;margin:0 0 10px}.insights p{margin:5px 0}
+.toolbar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+select{font:inherit;background:white;color:#173b38;border:1px solid #789995;border-radius:6px;padding:4px 8px}
+.scroll{overflow-x:auto}table{font-size:14px;width:100%;min-width:690px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:10px 8px;text-align:left;border-bottom:1px solid #deebe9;white-space:nowrap}
+thead th{color:#385853}tbody tr:nth-child(even){background:#f4f9f8}
+.bar{display:inline-block;background:#d6ebe6;width:70px;height:8px;margin-right:7px;border-radius:5px;overflow:hidden;vertical-align:middle}
+.bar::after{content:"";display:block;background:#117c71;width:var(--width);height:100%}
+.small{color:#794c15;font-size:11px;margin-left:3px}.note{color:#42615e;font-size:13px}
+@media(max-width:620px){.cards{grid-template-columns:1fr;gap:8px}article{padding:12px 18px}header{padding:24px}}
+</style>
+<main>
+<header><span>@@SOURCE@@</span><h1>Loan Portfolio Risk</h1><p>Charge-offs and originated dollars by credit grade and term</p></header>
+<section class="cards" aria-label="Portfolio totals">@@CARDS@@</section>
+<section class="panel insights"><h2>Portfolio findings</h2><p>@@HIGH@@</p><p>@@CONCENTRATION@@</p></section>
+<section class="panel">
+<div class="toolbar"><h2>Grade and term breakdown</h2>
+<label>Show term <select id="term"><option value="">All terms</option><option value="36">36 months</option><option value="60">60 months</option></select></label></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Loan segment data">
+<table><thead><tr><th scope="col">Grade</th><th scope="col">Term</th><th scope="col">Loans</th>
+<th scope="col">Charged off</th><th scope="col">Charge-off rate</th><th scope="col">Originated USD</th><th scope="col">Amount share</th></tr></thead>
+<tbody>@@ROWS@@</tbody></table></div>
+<p class="note">Amount share uses all resolved loans as the denominator. Term selection filters the table. @@EXCLUDED@@</p>
+</section>
+</main>
+<script>
+const term = document.querySelector('#term');
+term.addEventListener('change', () => {
+  document.querySelectorAll('tbody tr').forEach(row => {
+    row.hidden = term.value !== '' && row.dataset.term !== term.value;
+  });
+});
+</script>
+</html>
